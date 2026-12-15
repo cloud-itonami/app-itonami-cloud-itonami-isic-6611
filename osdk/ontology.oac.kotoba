@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6611
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketadministrationisic6611.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6611")
+  (:iri-base "https://itonami.cloud/ns/market-administration-isic-6611#")
+
+  (class :market-administration-isic-6611/ListingApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:market-administration-isic-6611/DomainGovernedArtifact])
+    (:primary-key :market-administration-isic-6611/entityId)
+    (:required [:market-administration-isic-6611/entityId :market-administration-isic-6611/issuerName :market-administration-isic-6611/securityCode :market-administration-isic-6611/submittedAt :market-administration-isic-6611/reviewStatus :market-administration-isic-6611/isComplete])
+    (:invariant "A ListingApplication must have all required documents attached before entering review status.")
+    (:meaning "S-form specification for listing intake validation and document completeness checks"))
+
+  (class :market-administration-isic-6611/SurveillanceScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:market-administration-isic-6611/DomainGovernedArtifact])
+    (:primary-key :market-administration-isic-6611/entityId)
+    (:required [:market-administration-isic-6611/entityId :market-administration-isic-6611/screeningType :market-administration-isic-6611/riskScore :market-administration-isic-6611/screenedAt :market-administration-isic-6611/anomalyCount :market-administration-isic-6611/isFlagged])
+    (:invariant "No ListingAdmission may be granted if an associated SurveillanceScreening has isFlagged set to true without override.")
+    (:meaning "S-form specification for automated surveillance screening gate logic"))
+
+  (class :market-administration-isic-6611/ListingAdmission
+    (:extends [:kotoba/Resource])
+    (:implements [:market-administration-isic-6611/DomainGovernedArtifact])
+    (:primary-key :market-administration-isic-6611/entityId)
+    (:required [:market-administration-isic-6611/entityId :market-administration-isic-6611/decision :market-administration-isic-6611/decidedAt :market-administration-isic-6611/admissionFee :market-administration-isic-6611/listingDate :market-administration-isic-6611/isConditional])
+    (:invariant "A TradeHalt with isActive true must have a corresponding lift action before the listingDate expires.")
+    (:meaning "S-form specification for trade halt imposition and lifting state transitions"))
+
+  (class :market-administration-isic-6611/TradeHalt
+    (:extends [:kotoba/Resource])
+    (:implements [:market-administration-isic-6611/DomainGovernedArtifact])
+    (:primary-key :market-administration-isic-6611/entityId)
+    (:required [:market-administration-isic-6611/entityId :market-administration-isic-6611/securityCode :market-administration-isic-6611/haltReason :market-administration-isic-6611/haltedAt :market-administration-isic-6611/durationMinutes :market-administration-isic-6611/isActive])
+    (:invariant "An ExchangeOperator with isCompliant false must not have any active ListingAdmissions.")
+    (:meaning "S-form specification for exchange operator regulatory compliance monitoring"))
+
+  (class :market-administration-isic-6611/ExchangeOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:market-administration-isic-6611/DomainGovernedArtifact])
+    (:primary-key :market-administration-isic-6611/entityId)
+    (:required [:market-administration-isic-6611/entityId :market-administration-isic-6611/operatorName :market-administration-isic-6611/licenseNumber :market-administration-isic-6611/licensedAt :market-administration-isic-6611/isCompliant :market-administration-isic-6611/jurisdiction])
+    (:invariant "A GovernancePhase with isTerminal true must not have any subsequent phase transitions initiated.")
+    (:meaning "S-form specification for governance phase state machine transitions"))
+
+  (class :market-administration-isic-6611/GovernancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:market-administration-isic-6611/DomainGovernedArtifact])
+    (:primary-key :market-administration-isic-6611/entityId)
+    (:required [:market-administration-isic-6611/entityId :market-administration-isic-6611/phaseName :market-administration-isic-6611/enteredAt :market-administration-isic-6611/completedAt :market-administration-isic-6611/superstepCount :market-administration-isic-6611/isTerminal])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the market-administration governance lifecycle tracked by the state graph runtime."))
+
+  (relation :market-administration-isic-6611/applicationForAdmission
+    (:from :market-administration-isic-6611/ListingApplication)
+    (:to :market-administration-isic-6611/ListingAdmission)
+    (:foreign-key :market-administration-isic-6611/entityId))
+
+  (relation :market-administration-isic-6611/screeningForApplication
+    (:from :market-administration-isic-6611/SurveillanceScreening)
+    (:to :market-administration-isic-6611/ListingApplication)
+    (:foreign-key :market-administration-isic-6611/entityId))
+
+  (relation :market-administration-isic-6611/haltOnSecurity
+    (:from :market-administration-isic-6611/TradeHalt)
+    (:to :market-administration-isic-6611/ListingAdmission)
+    (:foreign-key :market-administration-isic-6611/entityId))
+
+  (relation :market-administration-isic-6611/operatorOversees
+    (:from :market-administration-isic-6611/ExchangeOperator)
+    (:to :market-administration-isic-6611/ListingAdmission)
+    (:foreign-key :market-administration-isic-6611/entityId))
+
+  (relation :market-administration-isic-6611/phaseGoverns
+    (:from :market-administration-isic-6611/GovernancePhase)
+    (:to :market-administration-isic-6611/ExchangeOperator)
+    (:foreign-key :market-administration-isic-6611/entityId))
+
+  (action :market-administration-isic-6611/submit-listing-application
+    (:target :market-administration-isic-6611/ListingApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new listing application record and transitions it to pending review."))
+
+  (action :market-administration-isic-6611/execute-surveillance-screening
+    (:target :market-administration-isic-6611/SurveillanceScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs an automated compliance screening against a listing application and records results."))
+
+  (action :market-administration-isic-6611/grant-listing-admission
+    (:target :market-administration-isic-6611/ListingAdmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues an admission decision for a reviewed listing application."))
+
+  (action :market-administration-isic-6611/impose-trade-halt
+    (:target :market-administration-isic-6611/TradeHalt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a trade halt record to suspend trading on a listed security."))
+
+  (action :market-administration-isic-6611/lift-trade-halt
+    (:target :market-administration-isic-6611/TradeHalt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivates an existing trade halt and resumes trading."))
+
+  (action :market-administration-isic-6611/advance-governance-phase
+    (:target :market-administration-isic-6611/GovernancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the governance lifecycle to the next phase in the state graph."))
+
+)

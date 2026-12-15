@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-661-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6611",
+  "ontologySha256": "f7f5374765ff727852eba912dfd4eb9f7b6d9eab1e6fd7c44e9e5e2b539b4386",
+  "ontologyMetadataSha256": "e28b980b755133cdbb85804e32ab9fa8ea205b93dd626c597deaa4d78ec1c332",
+  "sdkTreeSha256": "3c0250ea9b448601ef30ea3790e3e777dddb525ffe27a6974c958cf31f902b33",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "02f98b1812cef47f5c6f46b168a18070c3074cf68b2a92dbffdcc7098e9f34b6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ae79ed9497ff0088980ec06d0cac1a40bf48f0dc69839a6aac015839bd3d32b2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e82938c8b1cbddb5614cb81df52980c15ad39c1fbd22018709f653d483568a9d"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceGovernancePhase.ts",
+      "sha256": "e4697b8dd8bce97386fb72d57a900b31cddeff40ef598dc3e03cf26afed4a271"
+    },
+    {
+      "path": "sdk/ontology/actions/executeSurveillanceScreening.ts",
+      "sha256": "e6761c1b655fa2242a91591eba5f3289ee8144078245f455e127252526cd2fcd"
+    },
+    {
+      "path": "sdk/ontology/actions/grantListingAdmission.ts",
+      "sha256": "151322a88553c3ac178bec1bc1c6fff1a2e137acbae0a38036a1fd109bedf99e"
+    },
+    {
+      "path": "sdk/ontology/actions/imposeTradeHalt.ts",
+      "sha256": "460ee62830ca1a2fde604956e3edc013737ffc1e3fe93da064b702280e34f520"
+    },
+    {
+      "path": "sdk/ontology/actions/liftTradeHalt.ts",
+      "sha256": "d1c20f7126d3203bbf422b7589adb9d30bf2e786469687fda0bf5e0476ab8e74"
+    },
+    {
+      "path": "sdk/ontology/actions/submitListingApplication.ts",
+      "sha256": "afcef5e2ff1ba286651755f12ef534f853af40f5c7634647a22290343da7e991"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c95f97ed01f739087b50658d1b274c1f702d720897c0924f1d03427236adba38"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c1b3d897142a98b12ae6a0d568ecb069019cc70f9429e5b96388b1ba1ca49215"
+    },
+    {
+      "path": "sdk/ontology/objects/ExchangeOperator.ts",
+      "sha256": "7c5314fb0e2712c3e516f0f9e8ace4a077bb909b0a56c263a5a00349d30d9f8a"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePhase.ts",
+      "sha256": "c2d569f6bde25c866111a294dccc40a43f2a54f37328b7ec52dbc134c24f3a14"
+    },
+    {
+      "path": "sdk/ontology/objects/ListingAdmission.ts",
+      "sha256": "4cda9c7362f44e20c44fe6f29d40ade8f2809011e43f8270b3878122c755059a"
+    },
+    {
+      "path": "sdk/ontology/objects/ListingApplication.ts",
+      "sha256": "5e91ff4f6ff5211026a8b813fc750a8e43f1880254991c464db5485898a0b349"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveillanceScreening.ts",
+      "sha256": "a744cc83a2d3a306df3ad5d0fe870b8c657a3d30a6f1e7e16a78af0518f151b1"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeHalt.ts",
+      "sha256": "d2a694fd1634abec3e691c9ce261e2cc714efd053706677d17f8a9beb6d8d843"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
