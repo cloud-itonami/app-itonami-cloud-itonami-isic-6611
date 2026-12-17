@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ListingAdmission } from './ListingAdmission.js';
+import type { Isic6611SchemeEntry } from './Isic6611SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TradeHalt {
+export namespace Isic6611Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'haltedAt'
-    | 'haltReason'
-    | 'isActive'
-    | 'securityCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly halts: ListingAdmission.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6611SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace TradeHalt {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace TradeHalt {
     /**
      *   property status: active
      *
-     *   display name: 'HaltedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly haltedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HaltReason'
+     *   display name: 'ReceiptId'
      */
-    readonly haltReason: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SecurityCode'
+     *   display name: 'RootCid'
      */
-    readonly securityCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace TradeHalt {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TradeHalt, TradeHalt.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6611Receipt, Isic6611Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeHalt.Props = keyof TradeHalt.Props,
-  > = $Osdk.Instance<TradeHalt, OPTIONS, K>;
+    K extends keyof Isic6611Receipt.Props = keyof Isic6611Receipt.Props,
+  > = $Osdk.Instance<Isic6611Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeHalt.Props = keyof TradeHalt.Props,
+    K extends keyof Isic6611Receipt.Props = keyof Isic6611Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TradeHalt extends $ObjectTypeDefinition {
+export interface Isic6611Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TradeHalt';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6611Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TradeHalt.ObjectSet;
-    props: TradeHalt.Props;
-    linksType: TradeHalt.Links;
-    strictProps: TradeHalt.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TradeHalt';
-    description: 'A regulatory trade-halt event imposed on a security to prevent disorderly trading.';
-    displayName: 'Trade Halt';
+    objectSet: Isic6611Receipt.ObjectSet;
+    props: Isic6611Receipt.Props;
+    linksType: Isic6611Receipt.Links;
+    strictProps: Isic6611Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6611Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6611.';
+    displayName: 'ISIC-6611 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface TradeHalt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      halts: $ObjectMetadata.Link<ListingAdmission, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6611SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface TradeHalt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface TradeHalt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HaltedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      haltedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HaltReason'
+       *   display name: 'ReceiptId'
        */
-      haltReason: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'RepositoryAnchorId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SecurityCode'
+       *   display name: 'RootCid'
        */
-      securityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface TradeHalt extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TradeHalt';
+    rid: 'ri.Isic6611Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TradeHalt = {
+export const Isic6611Receipt = {
   type: 'object',
-  apiName: 'TradeHalt',
+  apiName: 'Isic6611Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TradeHalt',
+    rid: 'ri.Isic6611Receipt',
   },
-} satisfies TradeHalt & { internalDoNotUseMetadata: { rid: string } } as TradeHalt;
+} satisfies Isic6611Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6611Receipt;

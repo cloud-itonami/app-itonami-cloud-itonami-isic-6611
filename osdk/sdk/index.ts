@@ -1,23 +1,16 @@
-export {
-  advanceGovernancePhase,
-  executeSurveillanceScreening,
-  grantListingAdmission,
-  imposeTradeHalt,
-  liftTradeHalt,
-  submitListingApplication,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ExchangeOperator,
-  GovernancePhase,
-  ListingAdmission,
-  ListingApplication,
-  SurveillanceScreening,
-  TradeHalt,
+  RepositoryAnchor,
+  Isic6611ConceptNode,
+  Isic6611CrosswalkEdge,
+  Isic6611Receipt,
+  Isic6611SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
