@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ListingAdmission } from './ListingAdmission.js';
-import type { SurveillanceScreening } from './SurveillanceScreening.js';
+import type { Isic6611ConceptNode } from './Isic6611ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ListingApplication {
+export namespace Isic6611CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'issuerName'
-    | 'reviewStatus'
-    | 'securityCode'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly admissions: ListingAdmission.ObjectSet;
-    readonly screening: $SingleLinkAccessor<SurveillanceScreening>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6611ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace ListingApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace ListingApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'MappingRelation'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuerName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuerName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SecurityCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly securityCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ListingApplication {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ListingApplication, ListingApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6611CrosswalkEdge, Isic6611CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ListingApplication.Props = keyof ListingApplication.Props,
-  > = $Osdk.Instance<ListingApplication, OPTIONS, K>;
+    K extends keyof Isic6611CrosswalkEdge.Props = keyof Isic6611CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6611CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ListingApplication.Props = keyof ListingApplication.Props,
+    K extends keyof Isic6611CrosswalkEdge.Props = keyof Isic6611CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ListingApplication extends $ObjectTypeDefinition {
+export interface Isic6611CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ListingApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6611CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ListingApplication.ObjectSet;
-    props: ListingApplication.Props;
-    linksType: ListingApplication.Links;
-    strictProps: ListingApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ListingApplication';
-    description: 'A securities listing application submitted to the exchange for admission review.';
-    displayName: 'Listing Application';
+    objectSet: Isic6611CrosswalkEdge.ObjectSet;
+    props: Isic6611CrosswalkEdge.Props;
+    linksType: Isic6611CrosswalkEdge.Links;
+    strictProps: Isic6611CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6611CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6611 concepts to external registries.';
+    displayName: 'ISIC-6611 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface ListingApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      admissions: $ObjectMetadata.Link<ListingAdmission, true>;
-      screening: $ObjectMetadata.Link<SurveillanceScreening, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6611ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface ListingApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface ListingApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'MappingRelation'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuerName'
+       *   display name: 'OntologyVerificationState'
        */
-      issuerName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SecurityCode'
+       *   display name: 'TargetConceptCode'
        */
-      securityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ListingApplication extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ListingApplication';
+    rid: 'ri.Isic6611CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ListingApplication = {
+export const Isic6611CrosswalkEdge = {
   type: 'object',
-  apiName: 'ListingApplication',
+  apiName: 'Isic6611CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ListingApplication',
+    rid: 'ri.Isic6611CrosswalkEdge',
   },
-} satisfies ListingApplication & { internalDoNotUseMetadata: { rid: string } } as ListingApplication;
+} satisfies Isic6611CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6611CrosswalkEdge;
